@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up | GlowBeauty</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(to right, #ff9ad5, #ffd1dc);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .signup-box {
+        background: white;
+        width: 350px;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    h2 {
+        color: #e75480;
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        outline: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 25px;
+        background: #e75480;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #d63b6c;
+    }
+
+    p {
+        margin-top: 15px;
+    }
+
+    a {
+        color: #e75480;
+        text-decoration: none;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="signup-box">
+    <h2>Create Account</h2>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+
+    <button onclick="validateSignup()">Sign Up</button>
+
+    <p>Already have an account? <a href="login.html">Sign In</a></p>
+</div>
+
+<script>
+function validateSignup() {
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+
+    // Empty field
+    if (name === "" || email === "" || password === "" || confirm === "") {
+        alert("⚠️ Please fill all the fields");
+        return;
+    }
+
+    // Email format check
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        alert("❌ Invalid email format");
+        return;
+    }
+
+    // Password length
+    if (password.length < 6) {
+        alert("❌ Password must be at least 6 characters");
+        return;
+    }
+
+    // Password match
+    if (password !== confirm) {
+        alert("❌ Passwords do not match");
+        return;
+    }
+    function showconfirm(){
+       var result =confirm("Are you sure:");
+
+       if(result){
+         alert("you clicked ok");
+        } else{
+          alert("you click Cancle:");
+        }
+       }
+
+    }
+
+    
+    
+    window.location.href = "Login.html";
+}
+</script>
+
+</body>
+</html>

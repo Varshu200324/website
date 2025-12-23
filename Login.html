@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Glow Beauty Care</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #ff9ad5, #ffd1dc);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            background-color: white;
+            width: 320px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .login-box h2 {
+            text-align: center;
+            color: #c71585;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: #800040;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff69b4;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #c71585;
+        }
+
+        .extra {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .extra a {
+            color: #c71585;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .extra a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <form>
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" required>
+
+        <input type ="button"value="Login"onclick="login()">
+        <input type ="button"value="Back"onclick="Back()">
+        
+    </form>
+    <script>
+        function Back(){
+         let result=confirm("Are you sure:");
+         if(result){
+            window.location.href="home.html";
+         }else{
+           alert("exit cancle");
+         }
+         
+        }
+        function login(){
+            var email=document.getElementById("email").value.trim();
+             var pass=document.getElementById("password").value;
+             if(email===""||pass===""){
+                alert("please fill your email and password");
+                return;
+             }
+             var emailPattern=/^[a-z0-9._]+@gmail\.com$/;
+              if(!email.match(emailPattern)){
+                alert("Invalid Gmail ID");
+                return;
+              }
+              if(pass!=="vr@123"){
+                alert("Incorrect password");
+                return;
+              }
+              
+              window.location.href="home.html";
+        }
+    </script>
+
+    <div class="extra">
+        <p>Don’t have an account? <a href="singup.html">Sign Up</a></p>
+        <a href="Logout.html" onclick="logout()">Logout</a>
+        
+
+    </div>
+</div>
+
+</body>
+</html>

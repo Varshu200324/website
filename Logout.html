@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Logout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        button {
+            background-color: #e75480;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d63b6c;
+        }
+    </style>
+</head>
+<body>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+    function logout() {
+        // Clear stored login data
+        localStorage.clear();
+        sessionStorage.clear();
+
+        // Redirect to login page
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

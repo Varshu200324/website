@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Beauty Products</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+        background-image: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1600&q=80');
+        background: #fff0f5;
+    }
+
+    /* HEADER */
+    header {
+        background: #e75480;
+        color: white;
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: bold;
+    }
+
+    /* PRODUCTS */
+    .products {
+        padding: 60px 40px;
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .product-card {
+        background: white;
+        width: 260px;
+        padding: 20px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .product-card h3 {
+        color: #e75480;
+        margin: 10px 0;
+    }
+
+    .price {
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .qty {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+
+    .qty button {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background: #e75480;
+        color: white;
+        font-size: 18px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .cart-btn {
+        background: #e75480;
+        color: white;
+        border: none;
+        padding: 10px;
+        width: 100%;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+
+    /* CART */
+    .cart {
+        background: white;
+        width: 320px;
+        margin: 40px auto;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .pay-btn {
+        background: #333;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 25px;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+
+    footer {
+        background: #e75480;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 40px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>GlowBeauty</h1>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="products">
+
+    <!-- HERBAL CREAM -->
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=1600&q=80">
+        <h3>Herbal Cream</h3>
+        <div class="price">₹499</div>
+
+        <div class="qty">
+            <button onclick="changeQty('herbal', -1)">−</button>
+            <span id="herbalQty">0</span>
+            <button onclick="changeQty('herbal', 1)">+</button>
+        </div>
+
+        <button class="cart-btn" onclick="addToCart('Herbal Cream', 499, 'herbalQty')">
+            Add to Cart
+        </button>
+    </div>
+
+    <!-- FACIAL CREAM -->
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=1600&q=80">
+        <h3>Facial Cream</h3>
+        <div class="price">₹799</div>
+
+        <div class="qty">
+            <button onclick="changeQty('facial', -1)">−</button>
+            <span id="facialQty">0</span>
+            <button onclick="changeQty('facial', 1)">+</button>
+        </div>
+
+        <button class="cart-btn" onclick="addToCart('Facial Cream', 799, 'facialQty')">
+            Add to Cart
+        </button>
+    </div>
+
+    <!-- MATTE LIPSTICK -->
+    <div class="product-card">
+        <img src="https://png.pngtree.com/background/20250807/original/pngtree-luxury-lipstick-and-floral-waterresistant-cosmetics-lipstick-glamour-nature-photo-picture-image_14489053.jpg">
+        <h3>Matte Lipstick</h3>
+        <div class="price">₹599</div>
+
+        <div class="qty">
+            <button onclick="changeQty('lipstick', -1)">−</button>
+            <span id="lipstickQty">0</span>
+            <button onclick="changeQty('lipstick', 1)">+</button>
+        </div>
+
+        <button class="cart-btn" onclick="addToCart('Matte Lipstick', 599, 'lipstickQty')">
+            Add to Cart
+        </button>
+    </div>
+
+</section>
+
+<!-- CART SUMMARY -->
+<div class="cart">
+    <h3>Cart Summary</h3>
+    <p>Total Amount: ₹<span id="total">0</span></p>
+    <button class="pay-btn" onclick="pay()">Pay Now</button>
+</div>
+
+<footer>
+    <p>© 2025 GlowBeauty | All Rights Reserved</p>
+</footer>
+
+<script>
+    let total = 0;
+
+    function changeQty(product, value) {
+        let qtySpan = document.getElementById(product + "Qty");
+        let qty = parseInt(qtySpan.innerText);
+        qty = Math.max(0, qty + value);
+        qtySpan.innerText = qty;
+    }
+
+    function addToCart(name, price, qtyId) {
+        let qty = parseInt(document.getElementById(qtyId).innerText);
+        if (qty === 0) {
+            alert("Please select quantity");
+            return;
+        }
+        total += qty * price;
+        document.getElementById("total").innerText = total;
+        alert(name + " added to cart 🛒");
+    }
+
+    function pay() {
+        if (total === 0) {
+            alert("Your cart is empty!");
+        } else {
+            alert("Payment Successful 💳\nThank you for shopping!");
+        }
+    }
+</script>
+
+</body>
+</html>

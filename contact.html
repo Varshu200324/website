@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us | Glow Beauty Care</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #fff0f5;
+}
+
+/* Header */
+header {
+    background: linear-gradient(to right, #ff69b4, #ffb6c1);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Navbar */
+nav {
+    background-color: #ffb6df;
+    padding: 12px;
+    text-align: center;
+}
+nav a {
+    color: #800040;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+nav a:hover {
+    color: white;
+}
+
+/* Contact Section */
+.contact {
+    padding: 40px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+/* Form Box */
+.form-box {
+    background: white;
+    width: 350px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.form-box h2 {
+    text-align: center;
+    color: #c71585;
+}
+
+label {
+    font-weight: bold;
+    color: #800040;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    resize: none;
+    height: 80px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #c71585;
+}
+
+/* Info Box */
+.info-box {
+    width: 300px;
+    padding: 25px;
+}
+
+.info-box h2 {
+    color: #c71585;
+}
+
+.info-box p {
+    color: #800040;
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+/* Footer */
+footer {
+    background-color: #ff69c1;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Glow Beauty Care</h1>
+    <p>Contact Us</p>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="products.html">Products</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<section class="contact">
+
+    <!-- Contact Form -->
+    <div class="form-box">
+        <h2>Get in Touch</h2>
+        <form onsubmit="return sendMessage()">
+            <label>Name</label>
+            <input type="text" id="name" required>
+
+            <label>Email</label>
+            <input type="email" id="email" required>
+
+            <label>Message</label>
+            <textarea id="message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <!-- Contact Info -->
+    <div class="info-box">
+        <h2>Contact Details</h2>
+        <p><b>📍 Address:</b> Bangaluru, India</p>
+        <p><b>📞 Phone:</b> +91 98765 43210</p>
+        <p><b>📧 Email:</b> glowbeauty@gmail.com</p>
+        <p><b>⏰ Working Hours:</b> 9 AM – 8 PM</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2025 Glow Beauty Care | Designed with ❤</p>
+</footer>
+
+<script>
+function sendMessage() {
+    alert("✅ Message sent successfully!");
+    return false; // prevent page refresh
+}
+</script>
+
+</body>
+</html>
